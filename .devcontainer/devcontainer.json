@@ -1,0 +1,21 @@
+{
+  "containerUser": "node",
+  "customizations": {
+		"vscode": {
+			"settings": {
+        "js/ts.tsdk.path": "node_modules/typescript/lib"
+      },
+			"extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "stylelint.vscode-stylelint",
+        "styled-components.vscode-styled-components"
+      ]
+		}
+  },
+  "name": "LC 2.0",
+  "forwardPorts": [3000],
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:24-trixie",
+  "postCreateCommand": "npm run setup"
+}
