@@ -1,90 +1,73 @@
-# LC 2.0 - Frontend
+# LC 2.0 — Frontend
 
-LC website version 2.0 (3) frontend.
-
-![LC 2.0 Preview](../docs/preview.gif 'LC 2.0 Preview')
-![LC 2.0 Preview - Light theme](../docs/preview-light.png 'LC 2.0 Preview - Light theme')
-![LC 2.0 Preview - Dark theme](../docs/preview-dark.png 'LC 2.0 Preview - Dark theme')
+Client application for **LC 2.0**, an interactive dual-mode CLI & retro-modern portfolio (**Commodore 64 / Unix Bash**) built with **Next.js 15.3**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **GSAP**.
 
 [![LC 2.0 CI](https://github.com/lc-2025/lc-2.0/actions/workflows/ci.yml/badge.svg)](https://github.com/lc-2025/lc-2.0/actions/workflows/ci.yml) [![LC 2.0 CD](https://github.com/lc-2025/lc-2.0/actions/workflows/cd.yml/badge.svg)](https://github.com/lc-2025/lc-2.0/actions/workflows/cd.yml)
 
-## About
+**Live Production:** [lucati.dev](https://lucati.dev) · **Root Monorepo:** [LC 2.0](../README.md)
 
-A front-end website based on _NextJS_ consisting of a professional portfolio populated and managed by _Sanity_.
+![LC 2.0 Preview](../docs/preview.gif "LC 2.0 Preview")
 
-© LC <ↄ All Rights reserved.
+| Commodore 64 (Light Mode) | Unix Bash (Dark Mode) |
+| :---: | :---: |
+| ![LC 2.0 Preview - Light theme](../docs/preview-light.png "LC 2.0 Preview - Light theme") | ![LC 2.0 Preview - Dark theme](../docs/preview-dark.png "LC 2.0 Preview - Dark theme") |
 
-## Stack
+---
 
-- **Languages**: HTML, CSS, SASS, JavaScript, Typescript, GraphQL, YAML, Bash
-- **Environments**: DOM
-- **Libraries**: Headless UI, GSAP, TypedJS, C64JS, Testing Library
-- **Frameworks**: React, Next.js, TailwindCSS, Jest, Cypress
-- **Pre/Post-Processors**: PostCSS, Sass
-- **Linters/Plugins**: stylelint, ESLint, Prettier
-- **Compilers**: TypeScript
-- **Testing**: Jest, Testing Library, Cypress
-- **Versioning**: GitHub, Husky
-- **Continuous-Integration/Delivery**: GitHub Actions
-- **Deployment**: Vercel
+## Overview
 
-## Getting Started
+The `frontend` workspace powers the user-facing web client, fetching structured portfolio content from **Sanity CMS** via **next-sanity** and **GraphQL**, while delivering an accessible, keyboard-driven terminal experience with **>95% Lighthouse scores**.
 
-The project production version is available on _Vercel_ at [https://lucati.dev](https://lucati.dev).
-For any contribution, maintanance and/or trial needs, please refer to the following specifications.
+### Tech Stack
 
-### Environment
+| Layer | Technologies |
+| :--- | :--- |
+| **Core Framework** | Next.js 15.3 (App Router, Turbopack), React 19, TypeScript 5 |
+| **Styling & UI** | Tailwind CSS v4 (`@tailwindcss/postcss`), Sass, Headless UI |
+| **Motion & Transitions** | GSAP (`@gsap/react`), `next-view-transitions`, Typed.js, C64.js |
+| **CMS & Data Layer** | Sanity CMS (`next-sanity`, `@sanity/image-url`), GraphQL |
+| **Testing & QA** | Jest 30, React Testing Library, Cypress 14 (`@testing-library/cypress`) |
+| **Linting & Formatting** | ESLint 9, Stylelint 16 (SCSS), Prettier 3 (`prettier-plugin-tailwindcss`) |
+| **CI/CD & Hosting** | Husky, GitHub Actions, Vercel |
 
-In order to manage `development` or `production` versions, please set the proper `.env | .env.*` root file according to the distribution guidelines contained in the `.env.dist` version.
-The environment configuration contains the core info required by the client in order to start and communicate with the CMS, as well as perform End-To-End testing and analytics monitoring. For any local test, please provide the expected one.
+---
 
-### Client
+## Environment Setup
 
-On terminal, from project root:
-
-- To run in `development` mode
+Copy `.env.dist` into a local environment file (`.env.local` or `.env`) inside the `frontend/` directory and configure the required keys:
 
 ```bash
-npm run dev
+cp .env.dist .env.local
 ```
 
-- To build the production version
+The environment variables configure:
+- **Sanity CMS connection:** Project ID, dataset, API version, and GraphQL/CDN endpoints.
+- **E2E & Monitoring:** Base URLs and runtime flags required for Cypress suites and analytics.
 
-```bash
-npm run build
-```
+---
 
-- To run in `production` mode
+## Scripts & Workflows
 
-```bash
-npm run start
-```
+Run commands from the **`frontend/`** directory (or from the monorepo root by appending `-w frontend`):
 
-### Tests
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the local Next.js development server with **Turbopack** (`next dev --turbopack`). |
+| `npm run build` | Builds the optimized production bundle (`next build`). |
+| `npm run start` | Serves the compiled production build locally (`next start`). |
+| `npm run lint` | Runs Next.js ESLint checks and Prettier formatting/validation. |
+| `npm run test` | Launches **Jest** in interactive watch mode for unit and integration tests. |
+| `npm run test:ci` | Runs the deterministic **Jest** suite used in CI pipelines. |
+| `npm run cypress:open` | Opens the **Cypress 14** interactive runner for E2E testing. |
 
-#### Unit/Integration/End-To-End
+---
 
-On terminal, from project root:
+## Deployment
 
-- To run the unit/integration tests in `development` mode
+Every push and pull request triggers the **GitHub Actions CI/CD** pipeline (linting, Jest unit/integration tests, and production build checks). Verified builds are automatically deployed to **Vercel** at [lucatide.vercel.app](https://lucatide.vercel.app).
 
-```bash
-npm run test
-```
+---
 
-- To run the end-to-end tests in `development` mode
+## Copyright & Disclaimer
 
-```bash
-npm run cypress:open
-```
-
-- To run the tests in `testing` mode (staging or content-integration/delivery environments)
-
-```bash
-npm run test:ci
-```
-
-## Deploy
-
-_LC 2.0 Frontend_ is integrated and delivered to production via _GitHub Actions_ workflows pipeline, where the client is being set up, tested and built.
-Then the artifacts are deployed on _Vercel_ production environment available at [https://lucati.dev](https://lucati.dev)
+**All Rights Reserved (`UNLICENSED`).** Published solely for portfolio demonstration and technical evaluation purposes. No license is granted for commercial use, redistribution, or derivative works.
