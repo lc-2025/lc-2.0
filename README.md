@@ -43,14 +43,6 @@ lc-2.0/
 - **Headless CMS Decoupling:** Separates Sanity Studio into a dedicated workspace so content updates deploy independently without rebuilding or redeploying the frontend bundle.
 - **End-to-End Quality Gates:** Enforces stylelint, ESLint, Prettier, Jest unit tests, and Cypress E2E suites via Husky hooks and GitHub Actions prior to shipping to **Vercel** and **Sanity**.
 
-```
-
-### Engineering Trade-offs
-
-- **Interactive CLI vs. Traditional Static Portfolio:** Replaces standard scroll layouts with an authentic command-line experience while preserving semantic HTML structure, keyboard accessibility, and SEO crawlability via Next.js server rendering.
-- **Headless CMS Decoupling:** Separates Sanity Studio into a dedicated workspace so content updates deploy independently without rebuilding or redeploying the frontend bundle.
-- **End-to-End Quality Gates:** Enforces stylelint, ESLint, Prettier, Jest unit tests, and Cypress E2E suites via Husky hooks and GitHub Actions prior to shipping to **Vercel** and **Sanity**.
-
 ---
 
 ## Documentation
