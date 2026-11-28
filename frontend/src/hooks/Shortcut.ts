@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useDispatchContext, useStateContext } from './State';
+import { useDispatchContextModal, useModalContext } from './State';
 import { KEY, ACTION } from '@/utilities/constants';
 import handleState from '@/state/actions';
 
@@ -14,8 +14,8 @@ const useShortcut = (): void => {
   const { MODAL } = ACTION;
   const { SHIFT, C, L, X } = KEY;
   // Hooks
-  const { modal } = useStateContext();
-  const dispatch = useDispatchContext();
+  const modal = useModalContext();
+  const dispatch = useDispatchContextModal();
 
   useEffect(() => {
     document.addEventListener('keydown', handleInput);
@@ -35,14 +35,13 @@ const useShortcut = (): void => {
     const shortcut = {
       [C]: { type: MODAL, element: { ...modal, cookies: true } },
       [L]: { type: MODAL, element: { ...modal, links: true } },
-
       [X]: { type: MODAL, element: { links: false, cookies: false } },
     };
     const value = e.key;
 
     // Sequence check
     if (lastKey === SHIFT) {
-      handleState(shortcut[value], dispatch);
+      handleState(shortcut[value], dispatch as keyof typeof dispatch);
     }
 
     lastKey = value;

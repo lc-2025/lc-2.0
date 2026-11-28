@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import handleState from '@/state/actions';
-import { useDispatchContext, useStateContext } from '@/hooks/State';
+import { useCookiesContext, useDispatchContextCookies } from '@/hooks/State';
 import useStorage from '@/hooks/Storage';
 import { checkCookies } from '@/utilities/utils';
 import { ROUTE, ACTION, ANIMATION_TIMELINE, TEST } from '@/utilities/constants';
@@ -36,8 +36,8 @@ const AnimationIntroImage = ({
   const router = useRouter();
   const { getStorage, setStorage } = useStorage();
   const cookiesStorage = getStorage(COOKIES);
-  const { cookies } = useStateContext();
-  const dispatch = useDispatchContext();
+  const cookies = useCookiesContext();
+  const dispatch = useDispatchContextCookies();
 
   gsap.registerPlugin(useGSAP);
 
@@ -63,7 +63,7 @@ const AnimationIntroImage = ({
         type: TITLE,
         element: true,
       },
-      dispatch,
+      dispatch as keyof typeof dispatch,
     );
   };
 

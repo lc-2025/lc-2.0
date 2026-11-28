@@ -1,7 +1,11 @@
 'use client';
 
 import { useEffect, useRef, Ref } from 'react';
-import { useDispatchContext, useStateContext } from '@/hooks/State';
+import {
+  useDispatchContextLoading,
+  useLoadingContext,
+  useThemeContext,
+} from '@/hooks/State';
 import handleState from '@/state/actions';
 import { isLightTheme } from '@/utilities/utils';
 import { ACTION, COLOR, TEST } from '@/utilities/constants';
@@ -15,8 +19,9 @@ import { ACTION, COLOR, TEST } from '@/utilities/constants';
 const AnimationPage = (): React.ReactNode => {
   // Hooks
   const bars = useRef<Array<HTMLDivElement>>([]);
-  const { theme, loading } = useStateContext();
-  const dispatch = useDispatchContext();
+  const theme = useThemeContext();
+  const loading = useLoadingContext();
+  const dispatchLoading = useDispatchContextLoading();
 
   useEffect(() => {
     // Theme check
@@ -31,7 +36,7 @@ const AnimationPage = (): React.ReactNode => {
             type: ACTION.LOADING,
             element: false,
           },
-          dispatch,
+          dispatchLoading as keyof typeof dispatchLoading,
         );
         clearTimeout(timer);
       }, 500);

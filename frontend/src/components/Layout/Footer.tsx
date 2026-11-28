@@ -2,7 +2,12 @@ import Link from 'next/link';
 import Action from './Action';
 import Modal from './Modal';
 import CookiesConsentForm from '../Cookies/CookiesConsentForm';
-import { useDispatchContext, useStateContext } from '@/hooks/State';
+import {
+  useCookiesContext,
+  useDispatchContextModal,
+  useModalContext,
+  useThemeContext,
+} from '@/hooks/State';
 import useShortcut from '@/hooks/Shortcut';
 import useAnimation from '@/hooks/Animation';
 import handleState from '@/state/actions';
@@ -32,8 +37,10 @@ const Footer = (): React.ReactNode => {
   const { FOOTER } = ACTIONS;
   const { MODAL } = ACTION;
   // Hooks
-  const { theme, cookies, modal } = useStateContext();
-  const dispatch = useDispatchContext();
+  const theme = useThemeContext();
+  const cookies = useCookiesContext();
+  const modal = useModalContext();
+  const dispatch = useDispatchContextModal();
   const { navigate } = useAnimation();
 
   useShortcut();
@@ -63,7 +70,7 @@ const Footer = (): React.ReactNode => {
           [type]: !modal[type as keyof typeof modal],
         },
       },
-      dispatch,
+      dispatch as keyof typeof dispatch,
     );
   };
 

@@ -7,9 +7,10 @@ import AnimationIntroLogo from './AnimationIntroLogo';
 import AnimationIntroImage from './AnimationIntroLogoImage';
 import AnimationIntroTagline from './AnimationIntroTagline';
 import handleState from '@/state/actions';
-import { useDispatchContext, useStateContext } from '@/hooks/State';
+import { useDispatchContextTitle, useTitleContext } from '@/hooks/State';
 import useStorage from '@/hooks/Storage';
 import { AnimationIntroType } from '@/types/components/AnimationIntroImage';
+import { CookiesProvider } from '../StateProvider';
 
 /**
  * @description Intro animation component
@@ -23,8 +24,8 @@ const AnimationIntro = (): React.ReactNode => {
   // Hooks
   const router = useRouter();
   const { getStorage } = useStorage();
-  const { title } = useStateContext();
-  const dispatch = useDispatchContext();
+  const title = useTitleContext();
+  const dispatch = useDispatchContextTitle();
   const titleStorage = getStorage(TITLE) ?? false;
 
   useEffect(() => {
@@ -41,7 +42,10 @@ const AnimationIntro = (): React.ReactNode => {
   const handleTitle = (): void => {
     // Storage + state check
     if (titleStorage || title) {
-      handleState({ type: TITLE, element: titleStorage }, dispatch);
+      handleState(
+        { type: TITLE, element: titleStorage },
+        dispatch as keyof typeof dispatch,
+      );
 
       router.push(ROUTE.HOME.PATH);
     }
@@ -55,12 +59,14 @@ const AnimationIntro = (): React.ReactNode => {
         data-testid={TEST.ANIMATION}
       >
         <h6 className="animation-intro__title hidden">Intro</h6>
-        <AnimationIntroImage type={AnimationIntroType.Logo}>
-          <AnimationIntroLogo />
-        </AnimationIntroImage>
-        <AnimationIntroImage type={AnimationIntroType.Tagline}>
-          <AnimationIntroTagline />
-        </AnimationIntroImage>
+        <CookiesProvider>
+          <AnimationIntroImage type={AnimationIntroType.Logo}>
+            <AnimationIntroLogo />
+          </AnimationIntroImage>
+          <AnimationIntroImage type={AnimationIntroType.Tagline}>
+            <AnimationIntroTagline />
+          </AnimationIntroImage>
+        </CookiesProvider>
       </section>
     )
     // Intro Animation End

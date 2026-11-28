@@ -1,61 +1,48 @@
-# LC 2.0 - Backend
+# LC 2.0 — Backend
 
-LC 2.0 backend.
+Headless CMS studio and content API layer for **LC 2.0**, built with **Sanity Studio v4**, **React 19**, **TypeScript**, and **GraphQL**.
 
 [![LC 2.0 CI](https://github.com/lc-2025/lc-2.0/actions/workflows/ci.yml/badge.svg)](https://github.com/lc-2025/lc-2.0/actions/workflows/ci.yml) [![LC 2.0 CD](https://github.com/lc-2025/lc-2.0/actions/workflows/cd.yml/badge.svg)](https://github.com/lc-2025/lc-2.0/actions/workflows/cd.yml)
 
-## About
+**Sanity Studio:** [lcv3.sanity.studio](https://sanity.studio) · **Root Monorepo:** [LC 2.0](../README.md)
 
-A server application that provides an UI and a **REST API** to access and manage the website data stored on the _Sanity_ headless CMS.
+---
 
-© LC 2025 <ↄ All Rights reserved.
+## Overview
 
-## Stack
+The `backend` workspace hosts the **Sanity Studio v4** editorial environment, custom content schemas, and **GraphQL / GROQ** API definitions that power the Next.js frontend independently from client deployments.
 
-- **Languages**: JavaScript, Typescript, GraphQL
-- **Environments**: DOM
-- **Libraries**: Headless UI, GSAP, TypedJS, Testing Library
-- **Frameworks**: Sanity
-- **Linters/Plugins**: ESLint, Prettier
-- **Compilers**: TypeScript
-- **Testing**: Jest, Testing Library, Cypress
-- **Versioning**: GitHub, Husky
-- **Continuous-Integration/Delivery**: GitHub Actions
-- **Deployment**: Sanity
+### Tech Stack
 
-## Getting Started
+| Layer | Technologies |
+| :--- | :--- |
+| **Headless CMS & Studio** | Sanity v4.6 (`sanity`, `@sanity/vision`), React 19.1, Styled Components 6 |
+| **API & Query Layer** | GraphQL Schema Deployment, GROQ |
+| **Language & Tooling** | TypeScript 5.8, ESLint 9 (`@sanity/eslint-config-studio`), Prettier 3 |
+| **CI/CD & Hosting** | Husky, GitHub Actions, Sanity Cloud |
 
-The project production version is available on _Sanity_.
-For any contribution, maintanance and/or trial needs, please refer to the following specifications.
+---
 
-### Server
+## Scripts & Workflows
 
-On terminal, from project root:
+Run commands from the **`backend/`** directory (or from the monorepo root by appending `-w backend`):
 
-- To run in `development` mode
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the local **Sanity Studio** development server with hot reload (`sanity dev`). |
+| `npm run build` | Compiles the static production bundle for Sanity Studio (`sanity build`). |
+| `npm run start` | Serves the built Sanity Studio locally (`sanity start`). |
+| `npm run deploy` | Deploys the Sanity Studio application to **Sanity Cloud** (`sanity deploy`). |
+| `npm run deploy-graphql` | Generates and deploys updated **GraphQL** API definitions (`sanity graphql deploy`). |
 
-```bash
-npm run dev
-```
+---
 
-- To build the production version
+## Deployment
 
-```bash
-npm run build
-```
+Content schemas, GraphQL definitions, and Studio builds are validated and shipped via **GitHub Actions** workflows directly to **Sanity Cloud** ([lcv3.sanity.studio](https://sanity.studio)), decoupling editorial updates from frontend Vercel releases.
 
-- To run in `production` mode
+---
 
-```bash
-npm run start
-```
+## Copyright & Disclaimer
 
-- To deploy the production version:
-
-```bash
-npm run deploy
-```
-
-## Deploy
-
-_LC Backend_ is integrated and delivered to production via _GitHub Actions_ workflows pipeline, where the server is being set up and built with _Sanity_.
+**All Rights Reserved (`UNLICENSED`).** Published solely for portfolio demonstration and technical evaluation purposes. No license is granted for commercial use, redistribution, or derivative works.
